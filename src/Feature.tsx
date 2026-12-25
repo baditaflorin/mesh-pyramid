@@ -214,7 +214,9 @@ function Body({ room, config }: { room: YRoom; config: MeshConfig }) {
           className="pyr-paste"
           onSubmit={(e) => {
             e.preventDefault();
-            if (setParentFromPayload(pasteInput)) setPasteInput("");
+            if (scanner.followRoom(pasteInput) || setParentFromPayload(pasteInput)) {
+              setPasteInput("");
+            }
           }}
         >
           <input
